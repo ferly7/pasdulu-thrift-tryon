@@ -46,7 +46,7 @@ integrations (chat-based thrift shops) so the try-on sits where the sale happens
 Clothsy AI try-on API, Node.js, HTML, CSS, JavaScript.
 
 ## Links
-- Repo: (fill after push)
-- Testing: (fill after Pages deploy — fit check + real sample; live try-on via
-  local server with a Clothsy key, see README)
+- Repo: https://github.com/ferly7/pasdulu-thrift-tryon
+- Testing: https://ferly7.github.io/pasdulu-thrift-tryon/ (fit check + real
+  sample; live try-on via local server with a Clothsy key, see README)
 - Video: (fill after upload)
