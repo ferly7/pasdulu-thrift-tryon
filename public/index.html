@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasDulu — Thrift Try-On & Fit Check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Pas<span>Dulu</span></div>
+  <p>See it on you before you buy it — built for thrift & resale, where every piece is one of one and returns rarely exist.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Your photo + the garment</h2>
+    <div class="uploads">
+      <label class="upload" id="personBox">
+        <input type="file" id="personFile" accept="image/jpeg,image/png" hidden>
+        <span class="hint">📷 Add a full-body photo of you</span>
+        <img id="personPreview" alt="" hidden>
+      </label>
+      <label class="upload" id="garmentBox">
+        <input type="file" id="garmentFile" accept="image/jpeg,image/png" hidden>
+        <span class="hint">👕 Add the thrift garment photo</span>
+        <img id="garmentPreview" alt="" hidden>
+      </label>
+    </div>
+    <label class="consent">
+      <input type="checkbox" id="consent">
+      I am 18 or over, this is a photo of me, and I agree to it being processed to create a virtual try-on.
+    </label>
+    <p class="small">Try-on images are AI-generated. Your photo is sent to a virtual try-on service; uploaded photos are deleted automatically within 35 days.</p>
+  </section>
+
+  <section class="card">
+    <h2>2 · The piece</h2>
+    <div class="grid">
+      <label>Garment name <input id="title" value="Vintage denim jacket" maxlength="120"></label>
+      <label>Price (IDR) <input id="price" type="number" value="85000" min="0"></label>
+      <label>Size on label
+        <select id="labelSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+      </label>
+      <label>Your usual size
+        <select id="usualSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+      </label>
+      <label>Chest / bust of garment (cm) <input id="chest" type="number" value="104" min="40" max="200"></label>
+      <label>Your chest / bust (cm) <input id="myChest" type="number" value="92" min="40" max="200"></label>
+      <label>How you like the fit
+        <select id="fitPref"><option value="4">Snug</option><option value="10" selected>Regular</option><option value="18">Oversized</option></select>
+      </label>
+      <label>Times you'd wear it in a year <input id="wears" type="number" value="24" min="1" max="365"></label>
+    </div>
+    <div id="verdict" class="verdict"></div>
+    <button id="tryBtn" class="primary">Try it on me</button>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>3 · On you</h2>
+    <img id="resultImg" alt="AI-generated virtual try-on result">
+    <p class="small">AI-generated preview — colours and drape are indicative, the fit check above uses the seller's real measurements.</p>
+    <div class="row">
+      <button id="saveBtn">Save this look</button>
+      <button id="captionBtn">Make a seller caption</button>
+    </div>
+    <textarea id="caption" rows="6" hidden readonly></textarea>
+  </section>
+
+  <section class="card">
+    <h2>See a real sample</h2>
+    <div class="sample">
+      <figure><img src="sample-person.jpg" alt="Shopper full-body photo"><figcaption>Shopper photo</figcaption></figure>
+      <figure><img src="sample-garment.jpg" alt="One-off thrift denim jacket"><figcaption>One-off thrift piece</figcaption></figure>
+      <figure><img src="sample-result.jpg" alt="AI-generated try-on result"><figcaption>AI try-on result</figcaption></figure>
+    </div>
+    <p class="small">Sample generated live with the Clothsy AI try-on API (stock photos via Pexels). The fit check above works anywhere; live try-on needs the PasDulu server running with a Clothsy key — see the repo README.</p>
+  </section>
+
+  <section class="card">
+    <h2>Saved looks</h2>
+    <div id="saved" class="saved"><p class="small">Nothing saved yet. Your shortlist stays on this device.</p></div>
+  </section>
+</main>
+
+<footer>PasDulu · HackTheFashion Global'26 · Fashion for Everyone track · Try-on by Clothsy AI</footer>
+<script src="app.js"></script>
+</body>
+</html>
